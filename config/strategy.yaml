@@ -1,0 +1,75 @@
+name: regime_aware_sector_pairs
+universe:
+  - XLB
+  - XLE
+  - XLF
+  - XLI
+  - XLK
+  - XLP
+  - XLU
+  - XLV
+  - XLY
+benchmark: SPY
+
+pair_selection:
+  min_history_bars: 756
+  lookback_bars: 504
+  reselection_frequency: monthly
+  max_pairs: 6
+  min_correlation: 0.65
+  cointegration_pvalue: 0.05
+  adf_pvalue: 0.05
+  min_half_life: 2.0
+  max_half_life: 60.0
+  use_hurst_filter: true
+  max_hurst: 0.50
+  hedge_ratio_method: rolling_ols
+  hedge_ratio_lookback: 126
+  use_kalman_filter: false
+
+signals:
+  zscore_lookback: 60
+  entry_zscore: 2.0
+  exit_zscore: 0.5
+  stop_zscore: 4.0
+  max_holding_bars: 30
+  cooldown_bars_after_stop: 10
+  lag_signals_by_bars: 1
+
+portfolio_constraints:
+  max_gross_exposure: 1.5
+  max_net_exposure: 0.15
+  max_pair_exposure: 0.25
+  max_sector_exposure: 0.40
+  target_portfolio_volatility: 0.10
+  correlation_allocation_penalty: 0.50
+
+regime_filter:
+  enabled: true
+  vix_symbol: VIXCLS
+  vix_lookback: 252
+  vix_percentile_threshold: 0.80
+  realized_vol_lookback: 21
+  realized_vol_percentile_threshold: 0.80
+  credit_spread_symbol: BAA10YM
+  credit_spread_lookback: 252
+  credit_spread_percentile_threshold: 0.80
+  yield_curve_symbol: T10Y2Y
+  block_new_trades_in_stress: true
+  stress_size_multiplier: 0.50
+  lag_regime_by_bars: 1
+
+walk_forward:
+  mode: rolling
+  train_years: 3
+  test_years: 1
+  step_years: 1
+  holdout_years: 1
+  optimize_on_training_only: true
+
+comparison_variants:
+  - baseline_pairs
+  - pairs_with_costs
+  - regime_filtered_pairs
+  - regime_filtered_vol_targeted
+

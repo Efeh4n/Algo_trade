@@ -1,0 +1,92 @@
+project_name: quant-trading-platform
+environment: local
+log_level: INFO
+random_seed: 42
+timezone: UTC
+
+paths:
+  data_dir: data
+  raw_data_dir: data/raw
+  processed_data_dir: data/processed
+  sample_data_dir: data/sample
+  results_dir: results
+  figures_dir: results/figures
+  reports_dir: results/reports
+  logs_dir: results/logs
+
+data:
+  provider: yfinance
+  price_symbols:
+    - SPY
+    - QQQ
+    - GLD
+    - TLT
+    - XLB
+    - XLE
+    - XLF
+    - XLI
+    - XLK
+    - XLP
+    - XLU
+    - XLV
+    - XLY
+    - BTC-USD
+    - ETH-USD
+  macro_symbols:
+    - VIXCLS
+    - T10Y2Y
+    - DFF
+    - DGS10
+    - DGS2
+    - BAA10YM
+    - CPIAUCSL
+    - UNRATE
+  start_date: "2015-01-01"
+  end_date: null
+  default_frequency: 1d
+  intraday_frequency: 1h
+  adjusted_prices: true
+  cache_enabled: true
+  incremental_updates: true
+  parquet_compression: zstd
+  csv_export: false
+  max_retries: 3
+  retry_backoff_seconds: 2.0
+
+database:
+  backend: sqlite
+  sqlite_path: data/processed/quant_platform.db
+  postgres_host: localhost
+  postgres_port: 5432
+  postgres_db: quant_platform
+  postgres_user: quant_user
+  postgres_password: ""
+  echo_sql: false
+
+trading:
+  initial_capital: 1000000.0
+  base_currency: USD
+  benchmark_symbol: SPY
+  calendar: NYSE
+  allow_fractional_shares: true
+  allow_same_bar_execution: false
+
+broker:
+  mode: mock
+  paper_trading: true
+  base_url: https://paper-api.alpaca.markets
+  request_timeout_seconds: 10.0
+  max_retries: 3
+  rate_limit_per_minute: 180
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  reload: false
+
+dashboard:
+  framework: streamlit
+  host: 0.0.0.0
+  port: 8501
+  refresh_seconds: 5
+
